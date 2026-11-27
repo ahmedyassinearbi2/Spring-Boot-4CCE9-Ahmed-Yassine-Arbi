@@ -3,6 +3,8 @@ package tn.esprit.autoloc.repository;
 import org.springframework.data.jpa.repository.JpaRepository;
 import tn.esprit.autoloc.domain.Reservation;
 
-public interface IReservationRepository extends JpaRepository<Reservation, Long> {
+import java.util.List;
 
+public interface IReservationRepository extends JpaRepository<Reservation, Long> {
+    List<Reservation> findByClient_IdClient(Long idClient);
 }

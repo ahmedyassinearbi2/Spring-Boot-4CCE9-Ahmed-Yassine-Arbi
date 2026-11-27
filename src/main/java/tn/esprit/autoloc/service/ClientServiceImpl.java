@@ -1,10 +1,14 @@
 package tn.esprit.autoloc.service;
 
+import java.time.LocalDate;
 import java.util.List;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import tn.esprit.autoloc.domain.Client;
+import tn.esprit.autoloc.dto.ClientRequestDto;
+import tn.esprit.autoloc.dto.ClientResponseDto;
 import tn.esprit.autoloc.exception.ResourceNotFoundException;
+import tn.esprit.autoloc.mapper.ClientMapper;
 import tn.esprit.autoloc.repository.IClientRepository;
 
 @Service
@@ -12,6 +16,7 @@ import tn.esprit.autoloc.repository.IClientRepository;
 public class ClientServiceImpl implements IClientService {
 
     private final IClientRepository clientRepository;
+    private final ClientMapper clientMapper;
 
     @Override
     public Client create(Client client) {
@@ -52,4 +57,19 @@ public class ClientServiceImpl implements IClientService {
         }
         clientRepository.deleteById(id);
     }
+    @Override
+    public ClientResponseDto createClient(ClientRequestDto dto) {
+        Client client = clientMapper.toEntity(dto);          // DTO -> entité
+        client.setDateInscription(LocalDate.now());          // champ absent du DTO
+        Client saved = clientRepository.save(client);
+        return clientMapper.toResponseDto(saved);            // entité -> DTO
+    }
+
+    @Override
+    public ClientResponseDto getClientById(Long id) {
+        Client client = clientRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Client", id));
+        return clientMapper.toResponseDto(client);
+    }
+
 }

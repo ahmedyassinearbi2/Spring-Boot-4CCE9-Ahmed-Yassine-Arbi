@@ -7,6 +7,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 import tn.esprit.autoloc.domain.Reservation;
+import tn.esprit.autoloc.dto.ReservationResponseDto;
 import tn.esprit.autoloc.service.IReservationService;
 
 @Tag(name = "Gestion Reservation", description = "CRUD des réservations")
@@ -17,13 +18,6 @@ public class ReservationController {
 
     private final IReservationService reservationService;
 
-    // http://localhost:8081/api/reservations
-    @Operation(summary = "Lister les réservations",
-            description = "Récupérer tous les réservations de la base de données")
-    @GetMapping
-    public List<Reservation> findAll() {
-        return reservationService.findAll();
-    }
 
     // http://localhost:8081/api/reservations/1
     @Operation(summary = "Récupérer une réservation",
@@ -54,5 +48,19 @@ public class ReservationController {
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void deleteById(@PathVariable Long id) {
         reservationService.deleteById(id);
+    }
+    @Operation(summary = "Lister les réservations",
+            description = "Consulter toutes les réservations avec les infos essentielles du client et du véhicule")
+    @GetMapping
+    public List<ReservationResponseDto> getAll() {
+        return reservationService.getAllReservations();
+    }
+
+    // GET http://localhost:8081/api/reservations/client/1
+    @Operation(summary = "Réservations d'un client",
+            description = "Consulter les réservations d'un client à partir de son identifiant")
+    @GetMapping("/client/{idClient}")
+    public List<ReservationResponseDto> getByClient(@PathVariable Long idClient) {
+        return reservationService.getReservationsByClient(idClient);
     }
 }
