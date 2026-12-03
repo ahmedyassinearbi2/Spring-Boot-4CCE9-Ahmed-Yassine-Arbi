@@ -2,8 +2,11 @@ package tn.esprit.autoloc.web.controller;
 
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
+
+import java.time.LocalDate;
 import java.util.List;
 import lombok.RequiredArgsConstructor;
+import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 import tn.esprit.autoloc.domain.Reservation;
@@ -62,5 +65,13 @@ public class ReservationController {
     @GetMapping("/client/{idClient}")
     public List<ReservationResponseDto> getByClient(@PathVariable Long idClient) {
         return reservationService.getReservationsByClient(idClient);
+    }
+
+
+    @Operation(summary = "Réservations dont la date de début est postérieure à une date")
+    @GetMapping("/debut-apres")
+    public List<ReservationResponseDto> getDebutApres(
+            @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate date) {
+        return reservationService.getReservationsDebutApres(date);
     }
 }
