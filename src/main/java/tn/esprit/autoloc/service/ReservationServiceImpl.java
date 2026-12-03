@@ -1,5 +1,6 @@
 package tn.esprit.autoloc.service;
 
+import java.time.LocalDate;
 import java.util.List;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -76,6 +77,11 @@ public class ReservationServiceImpl implements IReservationService {
         }
         return reservationMapper.toResponseDtoList(
                 reservationRepository.findByClient_IdClient(idClient));
+    }
+
+    @Override
+    public List<ReservationResponseDto> getReservationsDebutApres(LocalDate date) {
+        return reservationMapper.toResponseDtoList(reservationRepository.findByDateDebutAfter(date));
     }
 
 }

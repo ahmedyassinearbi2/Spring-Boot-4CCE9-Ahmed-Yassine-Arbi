@@ -13,4 +13,6 @@ public interface IClientService {
     void deleteById(Long id);
     ClientResponseDto createClient(ClientRequestDto dto);
     ClientResponseDto getClientById(Long id);
+    List<Object[]> countReservationsByClient();
+
 }

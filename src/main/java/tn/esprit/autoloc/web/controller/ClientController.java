@@ -10,6 +10,8 @@ import tn.esprit.autoloc.dto.ClientRequestDto;
 import tn.esprit.autoloc.dto.ClientResponseDto;
 import tn.esprit.autoloc.service.IClientService;
 
+import java.util.List;
+
 @Tag(name = "Gestion Client", description = "Ajout et consultation des clients via DTO")
 @RestController
 @RequestMapping("/clients")
@@ -33,5 +35,11 @@ public class ClientController {
     @GetMapping("/{id}")
     public ClientResponseDto getById(@PathVariable Long id) {
         return clientService.getClientById(id);
+    }
+
+    @Operation(summary = "Nombre de réservations par client")
+    @GetMapping("/count-reservations")
+    public List<Object[]> countReservationsByClient() {
+        return clientService.countReservationsByClient();
     }
 }

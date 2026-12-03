@@ -72,4 +72,9 @@ public class ClientServiceImpl implements IClientService {
         return clientMapper.toResponseDto(client);
     }
 
+    @Override
+    public List<Object[]> countReservationsByClient() {
+        return clientRepository.countReservationsByClient();
+    }
+
 }
