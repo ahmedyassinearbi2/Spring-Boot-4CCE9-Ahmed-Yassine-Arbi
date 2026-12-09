@@ -139,4 +139,29 @@ public class VehiculeServiceImpl implements IVehiculeService {
         }
         return vehiculeRepository.findVehiculesByAgence(idAgence);
     }
+
+    @Override
+    public List<Vehicule> getVehiculesByMarque(String marque) {
+        return vehiculeRepository.findByMarque(marque);
+    }
+
+    @Override
+    public List<Vehicule> getVehiculesByMarqueContaining(String texte) {
+        return vehiculeRepository.findByMarqueContaining(texte);
+    }
+
+    @Override
+    public List<Vehicule> getVehiculesByTarifSuperieurA(BigDecimal tarif) {
+        return vehiculeRepository.findByTarifJournalierGreaterThan(tarif);
+    }
+
+    @Override
+    public List<Vehicule> getVehiculesDisponiblesByMarque(String marque) {
+        return vehiculeRepository.findByMarqueAndStatut(marque, StatutVehicule.DISPONIBLE);
+    }
+
+    @Override
+    public List<Vehicule> getVehiculesDisponiblesTarifCroissant() {
+        return vehiculeRepository.findByStatutOrderByTarifJournalierAsc(StatutVehicule.DISPONIBLE);
+    }
 }

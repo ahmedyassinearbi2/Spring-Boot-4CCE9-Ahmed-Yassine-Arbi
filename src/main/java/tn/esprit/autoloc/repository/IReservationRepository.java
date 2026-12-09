@@ -13,4 +13,5 @@ public interface IReservationRepository extends JpaRepository<Reservation, Long>
     List<Reservation> findByDateDebutAfter(LocalDate date);                       // 14
     @Query("SELECT r FROM Reservation r WHERE r.client.idClient = :idClient")
     List<Reservation> findReservationsByClient(@Param("idClient") Long idClient);
+    List<Reservation> findByDateDebutAfter(LocalDate date);                       // 14
 }
