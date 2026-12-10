@@ -100,34 +100,4 @@ public class VehiculeController {
     public List<Vehicule> getByAgence(@PathVariable Long idAgence) {
         return vehiculeService.getVehiculesByAgence(idAgence);
     }
-
-    @Operation(summary = "Véhicules par marque")
-    @GetMapping("/marque/{marque}")
-    public List<Vehicule> getByMarque(@PathVariable String marque) {
-        return vehiculeService.getVehiculesByMarque(marque);
-    }
-
-    @Operation(summary = "Véhicules dont la marque contient une chaîne")
-    @GetMapping("/marque-contient/{texte}")
-    public List<Vehicule> getByMarqueContaining(@PathVariable String texte) {
-        return vehiculeService.getVehiculesByMarqueContaining(texte);
-    }
-
-    @Operation(summary = "Véhicules dont le tarif est supérieur à une valeur")
-    @GetMapping("/tarif-superieur/{tarif}")
-    public List<Vehicule> getByTarifSuperieur(@PathVariable BigDecimal tarif) {
-        return vehiculeService.getVehiculesByTarifSuperieurA(tarif);
-    }
-
-    @Operation(summary = "Véhicules disponibles d'une marque")
-    @GetMapping("/marque/{marque}/disponibles")
-    public List<Vehicule> getDisponiblesByMarque(@PathVariable String marque) {
-        return vehiculeService.getVehiculesDisponiblesByMarque(marque);
-    }
-
-    @Operation(summary = "Véhicules disponibles classés par tarif croissant")
-    @GetMapping("/disponibles/tarif-croissant")
-    public List<Vehicule> getDisponiblesTarifCroissant() {
-        return vehiculeService.getVehiculesDisponiblesTarifCroissant();
-    }
 }

@@ -19,9 +19,4 @@ public interface IVehiculeService {
     List<Vehicule> getVehiculesDisponiblesByMarque(String marque);
     List<Vehicule> getVehiculesDisponiblesTarifCroissant();
     List<Vehicule> getVehiculesByAgence(Long idAgence);
-    List<Vehicule> getVehiculesByMarque(String marque);
-    List<Vehicule> getVehiculesByMarqueContaining(String texte);
-    List<Vehicule> getVehiculesByTarifSuperieurA(BigDecimal tarif);
-    List<Vehicule> getVehiculesDisponiblesByMarque(String marque);
-    List<Vehicule> getVehiculesDisponiblesTarifCroissant();
 }
